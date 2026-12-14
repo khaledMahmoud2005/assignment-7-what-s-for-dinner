@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's For Dinner</title>
+    <link rel="stylesheet" href="Bootstrap/CSS/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+        integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+    <nav class="navbar sticky-top">
+        <div class="container py-2 d-flex justify-content-between align-items-center">
+            <a class="navbar-brand d-flex align-items-center gap-3 m-0 text-decoration-none" href="#top">
+                <span class="brand-icon d-inline-flex align-items-center justify-content-center rounded-circle">
+                    <img src="Images/utensils-solid-full.svg" alt="Logo" class="brand-logo-img">
+                </span>
+                <div class="d-flex flex-column">
+                    <span class="brand-title text-dark">What's For Dinner</span>
+                    <span class="brand-subtitle text-secondary">Your daily meal inspiration</span>
+                </div>
+            </a>
+
+            <div class="nav-actions d-flex align-items-center gap-3 gap-sm-4">
+                <button type="button" class="btn nav-icon-btn position-relative p-1" id="openSavedBtn"
+                    data-bs-toggle="modal" data-bs-target="#savedModal" title="Saved Recipes">
+                    <i class="fas fa-bookmark"></i>
+
+                </button>
+                <button type="button" class="btn nav-icon-btn p-1" id="openHistoryBtn" data-bs-toggle="modal"
+                    data-bs-target="#historyModal" title="Recent">
+                    <i class="fas fa-history"></i>
+                </button>
+                <button type="button" class="btn nav-icon-btn p-1" id="openSettingsBtn" data-bs-toggle="modal"
+                    data-bs-target="#settingsModal" title="Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button type="button" class="btn p-0 rounded-circle overflow-hidden avatar-btn" data-bs-toggle="modal"
+                    data-bs-target="#profileModal" title="Profile">
+                    <img src="Images/avatar-2.jpg" alt="Profile" class="avatar-img">
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4 py-lg-5" id="top">
+        <div class="recipe-card card border-0 mx-auto overflow-hidden">
+            <div class="row g-0">
+                <div class="col-lg-5 recipe-media-col position-relative">
+                    <img id="recipeImage" src="" alt="Recipe Dish" class="recipe-hero-img w-100 h-100">
+
+                    <div class="rating-pill d-inline-flex align-items-center gap-2">
+                        <i class="fas fa-star text-warning"></i>
+                        <span class="fw-bold text-dark" id="recipeRating">4.8</span>
+                        <span class="text-secondary small" id="recipeReviews">(234 reviews)</span>
+                    </div>
+
+                    <div class="meta-overlay-card rounded-4 p-3">
+                        <div class="row g-2 text-center">
+                            <div class="col-4">
+                                <div class="meta-icon text-orange mb-1"><i class="fas fa-clock"></i></div>
+                                <div class="meta-label">Prep Time</div>
+                                <div class="meta-value" id="prepTime">15 min</div>
+                            </div>
+                            <div class="col-4 border-start border-end">
+                                <div class="meta-icon text-red mb-1"><i class="fas fa-fire"></i></div>
+                                <div class="meta-label">Cook Time</div>
+                                <div class="meta-value" id="cookTime">20 min</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="meta-icon text-blue mb-1"><i class="fas fa-users"></i></div>
+                                <div class="meta-label">Servings</div>
+                                <div class="meta-value" id="servingsCount">4 people</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 recipe-content-col p-4 p-md-5 d-flex flex-column">
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge tag-pill tag-difficulty" id="recipeDifficulty">Easy</span>
+                        <span class="badge tag-pill tag-cuisine" id="recipeCuisine">Italian</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+                        <div>
+                            <h1 class="recipe-title fw-bold mb-2" id="recipeTitle"></h1>
+                            <p class="recipe-desc text-secondary mb-0" id="recipeDescription"></p>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                            <button type="button" class="btn square-action-btn" id="saveRecipeBtn" title="Save Recipe">
+                                <i class="fas fa-bookmark" id="saveRecipeIcon"></i>
+                            </button>
+                            <button type="button" class="btn square-action-btn" id="shareRecipeBtn"
+                                title="Share Recipe">
+                                <i class="fas fa-share-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="alert extended-prep-alert d-none align-items-start gap-3 rounded-3 mt-3 mb-0"
+                        id="extendedPrepAlert" role="alert">
+                        <i class="fas fa-exclamation-triangle mt-1"></i>
+                        <div>
+                            <div class="fw-bold small">Extended Preparation Time</div>
+                            <div class="small">This recipe requires more than 45 minutes to prepare. Plan accordingly!
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="nav nav-tabs recipe-tabs mt-4 mb-4" id="recipeTabs" role="tablist">
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link active w-100" id="tab-ingredients" data-bs-toggle="tab"
+                                data-bs-target="#pane-ingredients" type="button" role="tab">
+                                <i class="fas fa-list-ul me-2"></i>Ingredients
+                            </button>
+                        </li>
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link w-100" id="tab-instructions" data-bs-toggle="tab"
+                                data-bs-target="#pane-instructions" type="button" role="tab">
+                                <i class="fas fa-book-open me-2"></i>Instructions
+                            </button>
+                        </li>
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link w-100" id="tab-nutrition" data-bs-toggle="tab"
+                                data-bs-target="#pane-nutrition" type="button" role="tab">
+                                <i class="fas fa-chart-pie me-2"></i>Nutrition
+                            </button>
+                        </li>
+                        <li class="nav-item flex-fill text-center" role="presentation">
+                            <button class="nav-link w-100" id="tab-tips" data-bs-toggle="tab"
+                                data-bs-target="#pane-tips" type="button" role="tab">
+                                <i class="fas fa-lightbulb me-2"></i>Chef's Tips
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content flex-grow-1 mb-4">
+                        <div class="tab-pane fade show active" id="pane-ingredients" role="tabpanel">
+                            <div class="ingredients-box rounded-4 p-4">
+                                <ul class="list-unstyled m-0 d-flex flex-column gap-3" id="ingredientsList"></ul>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="pane-instructions" role="tabpanel">
+                            <ol class="list-unstyled m-0 d-flex flex-column gap-3" id="instructionsList"></ol>
+                        </div>
+
+                        <div class="tab-pane fade" id="pane-nutrition" role="tabpanel">
+                            <div class="row g-3" id="nutritionGrid"></div>
+                        </div>
+
+                        <div class="tab-pane fade" id="pane-tips" role="tabpanel">
+                            <div class="d-flex flex-column gap-3" id="tipsList"></div>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-top mt-auto">
+                        <button type="button" class="btn btn-try-another px-4 py-3 fw-semibold rounded-3"
+                            id="tryAnotherBtn">
+                            <i class="fas fa-sync-alt me-2"></i>Try Another Recipe
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+  
+
+    <script src="Bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="Js/main.js"></script>
+</body>
+
+</html>
